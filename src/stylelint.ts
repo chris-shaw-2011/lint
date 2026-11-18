@@ -6,8 +6,8 @@ const config: Config = {
 		"@stylistic/stylelint-config",
 	],
 	rules: {
-		"@stylistic/indentation": "tab",
-		"@stylistic/string-quotes": "double",
+		"@stylistic/scss/indentation": "tab",
+		"@stylistic/scss/string-quotes": "double",
 		"selector-class-pattern": [
 			"^[a-z][a-zA-Z0-9]*$",
 			{

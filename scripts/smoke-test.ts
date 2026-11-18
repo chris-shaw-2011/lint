@@ -54,7 +54,7 @@ try {
 		name: "lint-smoke-workspace",
 		private: true,
 		type: "module",
-		packageManager: "npm@11.6.2",
+		packageManager: "npm@12.2.3",
 		workspaces: ["packages/*"],
 		scripts: {
 			"lint": "npm run lint:root && npm run lint:workspaces",
@@ -191,6 +191,7 @@ try {
 	}
 
 	run("npm", ["install"], { cwd: fixtureRoot, env: npmEnv })
+	run("npm", ["audit", "--audit-level=moderate"], { cwd: fixtureRoot, env: npmEnv })
 	run(
 		"node",
 		[

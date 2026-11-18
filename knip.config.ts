@@ -23,6 +23,7 @@ export default createKnipConfig({
 	ignoreDependencies: [
 		"@bufbuild/buf",
 		"@stylistic/stylelint-config",
+		"jiti", // ESLint loads TypeScript configs through this optional peer.
 		"jsonc-eslint-parser",
 		"sherif",
 		"stylelint-config-standard-scss",

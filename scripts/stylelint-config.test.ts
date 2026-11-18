@@ -20,8 +20,8 @@ void test("SCSS config includes recommended and shared stylistic rules", async (
 		"@stylistic/stylelint-config",
 	])
 	assert.ok(config.rules)
-	assert.equal(config.rules["@stylistic/indentation"], "tab")
-	assert.equal(config.rules["@stylistic/string-quotes"], "double")
+	assert.equal(config.rules["@stylistic/scss/indentation"], "tab")
+	assert.equal(config.rules["@stylistic/scss/string-quotes"], "double")
 
 	const warnings = await lintScss(`@mixin example($value) {
 	@if $value == null {
@@ -32,7 +32,7 @@ void test("SCSS config includes recommended and shared stylistic rules", async (
 	const ruleNames = new Set(warnings.map(warning => warning.rule))
 
 	assert.ok(ruleNames.has("scss/at-if-no-null"))
-	assert.ok(ruleNames.has("@stylistic/string-quotes"))
+	assert.ok(ruleNames.has("@stylistic/scss/string-quotes"))
 })
 
 void test("SCSS config enforces camelCase class selectors", async () => {

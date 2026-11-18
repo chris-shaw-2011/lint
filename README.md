@@ -4,6 +4,8 @@ Shared lint tooling and configs for TypeScript, React, SCSS, and Protobuf projec
 
 ## Install
 
+Requires Node.js 24.15.0 or newer and npm 12.2.3 or newer.
+
 ### 1) Configure GitHub Packages auth
 
 Create or update `.npmrc` in the consuming repository:
@@ -29,6 +31,17 @@ The package bundles TypeScript 6, its `ts-api-utils` runtime, and the ESLint Rea
 type-aware linting.
 Consuming projects can install TypeScript 7 separately: their compiler uses TypeScript 7,
 while this package's linting stack continues to use TypeScript 6.
+
+## Dependency security
+
+The picomatch-dependent lint tools are bundled so consumers receive the tested
+`@ryotsu/picomatch@4.0.7-a` fork for CVE-2026-112366. The root override alone
+would not apply in consuming projects. The fork changes capture results and
+treats some complex repeated extglobs literally; switch back to upstream once
+a verified fixed release is available. npm 11 can loop while resolving this
+alias, so installation and publishing use npm 12.2.3. Markdown currently uses
+an affected KaTeX version until its upstream dependency accepts a fixed release.
+The smoke test reports low-severity audit findings but fails on moderate or higher.
 
 ## ESLint Usage
 

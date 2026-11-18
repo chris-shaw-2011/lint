@@ -1,6 +1,6 @@
 {
 	"name": "@chris-shaw-2011/lint",
-	"version": "1.5.0",
+	"version": "1.5.1",
 	"description": "Shared lint configuration and tooling for TypeScript, React, and SCSS workspaces.",
 	"license": "MIT",
 	"type": "module",
@@ -44,8 +44,8 @@
 		"LICENSE"
 	],
 	"engines": {
-		"node": ">=24.0.0",
-		"npm": ">=11.0.0"
+		"node": ">=24.15.0",
+		"npm": ">=12.2.3"
 	},
 	"publishConfig": {
 		"registry": "https://npm.pkg.github.com",
@@ -76,45 +76,55 @@
 		"verify": "npm run build && npm run check && npm run test:smoke"
 	},
 	"dependencies": {
-		"@bufbuild/buf": "^1.75.0",
-		"@eslint-react/eslint-plugin": "^5.28.8",
+		"@bufbuild/buf": "^1.76.0",
+		"@eslint-react/eslint-plugin": "^5.30.10",
 		"@eslint/js": "^10.0.1",
-		"@eslint/markdown": "^8.0.3",
-		"@stylistic/eslint-plugin": "^5.7.1",
-		"@stylistic/stylelint-config": "^5.0.0",
-		"eslint": "^10.14.0",
+		"@eslint/markdown": "^9.1.0",
+		"@stylistic/eslint-plugin": "^6.1.1",
+		"@stylistic/stylelint-config": "^6.1.0",
+		"eslint": "^10.17.0",
 		"eslint-plugin-jsonc": "^3.4.2",
 		"eslint-plugin-react-hooks": "^7.1.1",
 		"eslint-plugin-react-refresh": "^0.5.6",
-		"eslint-plugin-type-inference": "0.1.1",
-		"eslint-plugin-yml": "^3.9.0",
-		"globals": "^17.14.0",
-		"jsonc-eslint-parser": "^3.3.0",
-		"knip": "^6.44.1",
+		"eslint-plugin-type-inference": "0.1.2",
+		"eslint-plugin-yml": "^3.10.1",
+		"globals": "^17.15.1",
+		"jiti": "^2.7.0",
+		"jsonc-eslint-parser": "^3.3.2",
+		"knip": "^6.58.0",
 		"sherif": "^1.13.0",
-		"stylelint": "^17.16.0",
-		"stylelint-config-standard-scss": "^17.0.0",
+		"stylelint": "^18.3.0",
+		"stylelint-config-standard-scss": "^18.0.0",
 		"stylelint-scss": "^7.4.0",
 		"ts-api-utils": "^2.5.0",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1"
+		"typescript-eslint": "^8.77.0"
 	},
 	"devDependencies": {
-		"@arethetypeswrong/cli": "^0.18.5",
-		"@types/node": "^26.6.6",
+		"@arethetypeswrong/cli": "^0.18.6",
+		"@types/node": "^26.6.12",
 		"publint": "^0.3.25",
-		"rimraf": "^6.0.1"
+		"rimraf": "^6.1.6"
 	},
-	"packageManager": "npm@11.6.2",
+	"packageManager": "npm@12.2.3",
 	"allowScripts": {
-		"@bufbuild/buf@1.75.0": true
+		"@bufbuild/buf@1.76.0": true
 	},
 	"overrides": {
-		"katex": "0.19.0"
+		"picomatch": "npm:@ryotsu/picomatch@4.0.7-a"
 	},
 	"bundleDependencies": [
 		"@eslint-react/eslint-plugin",
+		"@stylistic/eslint-plugin",
+		"@stylistic/stylelint-config",
+		"eslint-plugin-type-inference",
+		"knip",
+		"stylelint",
+		"stylelint-config-standard-scss",
+		"stylelint-scss",
+		"typescript-eslint",
 		"ts-api-utils",
-		"typescript"
+		"typescript",
+		"@eslint/markdown"
 	]
 }
