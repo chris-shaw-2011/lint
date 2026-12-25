@@ -192,6 +192,18 @@ try {
 
 	run("npm", ["install"], { cwd: fixtureRoot, env: npmEnv })
 	run("npm", ["audit", "--audit-level=moderate"], { cwd: fixtureRoot, env: npmEnv })
+	run("node", ["--input-type=module", "-e", `
+		import { createRequire } from "node:module";
+		const projectRequire = createRequire(import.meta.url);
+		const lintRequire = createRequire(projectRequire.resolve("@chris-shaw-2011/lint"));
+		const eslintPath = lintRequire.resolve("eslint");
+		const eslintRequire = createRequire(eslintPath);
+		for (const file of [eslintPath, eslintRequire.resolve("jiti")]) {
+			if (!file.includes("@chris-shaw-2011/lint/node_modules/")) {
+				throw new Error("ESLint and its TypeScript config loader must be bundled together: " + file);
+			}
+		}
+	`], { cwd: fixtureRoot })
 	run(
 		"node",
 		[

@@ -1,6 +1,6 @@
 {
 	"name": "@chris-shaw-2011/lint",
-	"version": "1.5.1",
+	"version": "1.5.2",
 	"description": "Shared lint configuration and tooling for TypeScript, React, and SCSS workspaces.",
 	"license": "MIT",
 	"type": "module",
@@ -111,9 +111,14 @@
 		"@bufbuild/buf@1.76.0": true
 	},
 	"overrides": {
+		"micromark-extension-math": {
+			"katex": "^0.18.2"
+		},
 		"picomatch": "npm:@ryotsu/picomatch@4.0.7-a"
 	},
 	"bundleDependencies": [
+		"eslint",
+		"jiti",
 		"@eslint-react/eslint-plugin",
 		"@stylistic/eslint-plugin",
 		"@stylistic/stylelint-config",
